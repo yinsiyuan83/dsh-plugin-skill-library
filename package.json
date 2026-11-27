@@ -1,0 +1,61 @@
+{
+  "name": "dsh-plugin-skill-library",
+  "version": "0.2.0",
+  "description": "在输入框下方放一颗「技能库」胶囊：按用途分类列出全部技能（中文名 + 复制 /id），页面随技能目录自动重生成，新技能自动补中文。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "skill",
+    "skills",
+    "中文"
+  ],
+  "files": [
+    "lib/index.js",
+    "lib/build.mjs",
+    "lib/catalog.seed.json",
+    "client/client.js",
+    "cordis.patch.yml",
+    "locale",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "yinsiyuan83",
+  "homepage": "https://github.com/yinsiyuan83/dsh-plugin-skill-library",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yinsiyuan83/dsh-plugin-skill-library.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yinsiyuan83/dsh-plugin-skill-library/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

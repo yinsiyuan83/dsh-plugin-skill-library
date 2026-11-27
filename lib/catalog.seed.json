@@ -1,0 +1,112 @@
+{
+  "find-skills": {
+    "name": "找技能",
+    "desc": "去技能生态里搜、挑、装新能力（npx skills）；装之前先定装到哪。",
+    "cat": "find"
+  },
+  "interview-me": {
+    "name": "需求访谈",
+    "desc": "一次只问一个问题，把你的真实意图问出来再动手。",
+    "cat": "think"
+  },
+  "grilling": {
+    "name": "追问拷问",
+    "desc": "拿一个方案或决定反复拷问，直到每个分支都被想清楚。",
+    "cat": "think"
+  },
+  "grill-with-docs": {
+    "name": "边拷问边记档",
+    "desc": "拷问计划的同时产出 ADR 和术语表；只手动调用。",
+    "cat": "think"
+  },
+  "domain-modeling": {
+    "name": "领域建模",
+    "desc": "打磨项目的领域模型：术语、边界用例、GLOSSARY.md、ADR。",
+    "cat": "think"
+  },
+  "frontend-design": {
+    "name": "前端设计",
+    "desc": "给界面定一个有意图的视觉方向，避开模板味。",
+    "cat": "design"
+  },
+  "frontend-slides": {
+    "name": "网页幻灯片",
+    "desc": "做零依赖、带动画的 HTML 演示，或把 PPT 转成网页。",
+    "cat": "design"
+  },
+  "office": {
+    "name": "办公套件总览",
+    "desc": "Office 任务总入口：先按任务分流到 docx / xlsx / pptx。",
+    "cat": "office"
+  },
+  "office-docx": {
+    "name": "Word 文档",
+    "desc": "创建、读取、编辑、校验 .docx。",
+    "cat": "office"
+  },
+  "office-pptx": {
+    "name": "PPT 演示",
+    "desc": "创建、读取、编辑、校验 .pptx。",
+    "cat": "office"
+  },
+  "office-xlsx": {
+    "name": "Excel 表格",
+    "desc": "创建、读取、编辑表格与公式，校验算出来的结果。",
+    "cat": "office"
+  },
+  "office-export-pdf": {
+    "name": "导出 PDF",
+    "desc": "用 LibreOffice 把文档导出成 PDF。",
+    "cat": "office"
+  },
+  "office-recalculate": {
+    "name": "表格重算",
+    "desc": "刷新公式缓存，核对算出来的值。",
+    "cat": "office"
+  },
+  "office-render": {
+    "name": "文档渲染",
+    "desc": "把页面渲染成图片，检查版式有没有崩。",
+    "cat": "office"
+  },
+  "pdf": {
+    "name": "PDF 处理",
+    "desc": "读、拆、合、转、填表、加水印、OCR，一套全包。",
+    "cat": "office"
+  },
+  "humanizer": {
+    "name": "去 AI 味",
+    "desc": "剥掉机器腔，让文字有自己的声音。",
+    "cat": "write"
+  },
+  "diagnose-windows-sandbox-acl": {
+    "name": "沙箱权限诊断",
+    "desc": "Windows 上读写被拦时，查清是哪个目录的权限坏了并修好。",
+    "cat": "env"
+  },
+  "agent-experience": {
+    "name": "Agent 体验",
+    "desc": "关于智能体自身体验设计的内部分册。",
+    "cat": "think"
+  },
+  "cordis-composition-reference": {
+    "name": "Cordis 组合参考",
+    "desc": "查 Cordis 包、组合与配置写法。",
+    "cat": "env"
+  },
+  "cordis-plugin-development": {
+    "name": "写 DSH 插件",
+    "desc": "开发 DSH 的宿主插件与界面插件。",
+    "cat": "env"
+  },
+  "editing-cordis-compositions": {
+    "name": "改 Cordis 配置",
+    "desc": "编辑 cordis.yml 组合文件。",
+    "cat": "env"
+  },
+  "design-taste-frontend": {
+    "name": "建站品味",
+    "desc": "按 figma.com / x.ai 的水准做公司官网和落地页：文案、版面、实拍图、动效，交付前用无头浏览器自检。",
+    "cat": "design"
+  }
+}

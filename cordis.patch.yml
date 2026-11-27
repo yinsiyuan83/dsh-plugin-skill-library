@@ -1,0 +1,4 @@
+# dsh bundle patch: 把插件插进 profile 的层叠里
+- insert:
+    - id: skill-library
+      name: 'dsh-plugin-skill-library'

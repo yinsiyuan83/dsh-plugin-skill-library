@@ -1,0 +1,9 @@
+{
+  "$schema": "https://awesome-dsh-plugin.com/schema/catalog-entry.schema.json",
+  "id": "yinsiyuan83/dsh-plugin-skill-library",
+  "name": "dsh-plugin-skill-library",
+  "repository": "https://github.com/yinsiyuan83/dsh-plugin-skill-library",
+  "category": "ui",
+  "description": "Classified Chinese catalogue of installed skills under the composer; regenerates on change and translates new skills automatically.",
+  "added": "2026-11-27"
+}
