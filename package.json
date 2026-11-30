@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-skill-library",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "在输入框下方放一颗「技能库」胶囊：按用途分类列出全部技能（中文名 + 复制 /id），页面随技能目录自动重生成，新技能自动补中文。",
   "type": "module",
   "main": "lib/index.js",

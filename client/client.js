@@ -71,7 +71,12 @@ window.__ModuleLoader__.load({
 
 		function apply(ctx, config) {
 			const cfg = config || {};
-			const libraryPath = typeof cfg.relativePath === "string" && cfg.relativePath !== "" ? cfg.relativePath : DEFAULT_PATH;
+			const libraryPath =
+				typeof cfg.absolutePath === "string" && cfg.absolutePath !== ""
+					? cfg.absolutePath
+					: typeof cfg.relativePath === "string" && cfg.relativePath !== ""
+						? cfg.relativePath
+						: DEFAULT_PATH;
 			const sidebarRight = ctx.sidebarRight;
 
 			const open = (sessionId) => {

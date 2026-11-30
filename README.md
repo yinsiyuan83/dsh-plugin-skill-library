@@ -7,6 +7,8 @@ The page is not written by hand. It is **generated from your skill directories**
 ## What it does
 
 - **Discovers** skills from `~/.dsh/skills`, `<workspace>/.dsh/skills`, and the skills bundled inside the app (`assets/` and `skills/` in `app.asar`)
+- **Multi-select**: a 多选 toggle turns every row into a checkbox-free picker; copy several at once as `/a /b /c`
+- **Mirrors** the page into every registered workspace and keeps one global copy at `~/.dsh/skill-library/技能库.html`
 - **Regenerates** the page on startup, and 700 ms after any skill directory changes
 - **Translates** new skills automatically: name, one-line description, category — written back to `catalog.zh.json`
 - **Never overwrites** an entry you wrote by hand; if the model returns something unusable the skill keeps a `待补译` badge and is retried later
@@ -32,6 +34,7 @@ Restart the app once: both halves are loaded at boot.
 | `workspace` | `~` | Workspace root; used for the default output directory and for watching `<workspace>/.dsh/skills` |
 | `dataDir` | `<workspace>/skill-library` | Where the page, the Chinese catalogue and `skills.json` are written |
 | `relativePath` | `skill-library/技能库.html` | Path the pill opens, relative to the session workspace |
+| `absolutePath` | unset | Absolute page path; when set the pill opens this instead of `relativePath` (one file shared by every workspace) |
 | `provider` / `model` | `deepseek-official` / `deepseek-flash` | Route used for translation |
 | `extraWorkspaces` | `[]` | Additional workspaces whose `.dsh/skills` should be watched |
 
@@ -46,6 +49,10 @@ Three generated files in `dataDir`, all safe to delete:
 ## Uninstall
 
 Remove the `insert` entry from `cordis.patch.yml`, delete `node_modules/dsh-plugin-skill-library`, restart. Generated files stay in `dataDir` and are harmless.
+
+## Multiple workspaces
+
+The generated page is copied to `<workspace>/skill-library/技能库.html` for every workspace registered in the app, and one copy is kept at `~/.dsh/skill-library/技能库.html`. Set `absolutePath` to that global file if you prefer one copy over per-project ones. Read-only workspaces are skipped with a warning.
 
 ## Known limits
 

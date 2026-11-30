@@ -37,7 +37,7 @@ git init -b main
 git config user.name "yinsiyuan83"
 git config user.email "yinsiyuan83@users.noreply.github.com"
 git add .
-git commit -m "feat: skill library plugin 0.2.0"
+git commit -m "feat: skill library plugin 0.2.1"
 git remote add origin https://github.com/yinsiyuan83/dsh-plugin-skill-library.git
 git push -u origin main
 ```
@@ -55,7 +55,7 @@ npm publish
 验证：
 
 ```powershell
-npm view dsh-plugin-skill-library version    # 应输出 0.2.0
+npm view dsh-plugin-skill-library version    # 应输出 0.2.1
 ```
 
 之后再发新版：改 `package.json` 的 `version` → `npm publish`。
