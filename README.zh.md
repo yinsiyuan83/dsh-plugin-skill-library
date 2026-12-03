@@ -7,6 +7,7 @@
 ## 功能
 
 - **自动发现**：`~/.dsh/skills`、`<workspace>/.dsh/skills`、应用内置技能（asar 里的 `assets/` 与 `skills/`）
+- **删除技能**：每行右侧hover出「×」，确认后把目录移进 `~/.dsh/skill-trash/`（不是硬删，能捞回来）；内置技能只读不可删
 - **多选复制**：搜索框右侧的「多选」开关，勾几行一次复制成 `/a /b /c`
 - **自动重生成**：启动时一次；技能目录一变，700ms 后重跑
 - **自动补中文**：`catalog.zh.json` 里没有的技能，调模型起中文名、写一句说明、选分类；失败保留「待补译」，30 分钟内不重试
@@ -34,6 +35,7 @@
 | `workspace` | `~` | 工作区根目录，用来算默认产出目录、并监听它的 `.dsh/skills` |
 | `dataDir` | `<workspace>/skill-library` | 产出目录：页面、中文表、结构化数据都写在这里 |
 | `relativePath` | `skill-library/技能库.html` | 客户端点开时用的相对路径（相对会话工作区）|
+| `trashDir` | `~/.dsh/skill-trash` | 删除时移到哪；想恢复就把目录挪回 `~/.dsh/skills` |
 | `absolutePath` | 未设置 | 绝对路径；设了就用它，不再用 `relativePath`（所有工作区共用一个文件）|
 | `provider` / `model` | `deepseek-official` / `deepseek-flash` | 补译用的模型路由 |
 | `extraWorkspaces` | `[]` | 额外要监听 `.dsh/skills` 的工作区 |

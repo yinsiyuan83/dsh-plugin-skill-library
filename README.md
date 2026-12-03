@@ -7,6 +7,7 @@ The page is not written by hand. It is **generated from your skill directories**
 ## What it does
 
 - **Discovers** skills from `~/.dsh/skills`, `<workspace>/.dsh/skills`, and the skills bundled inside the app (`assets/` and `skills/` in `app.asar`)
+- **Deletes** a skill from its own row: the directory moves to `~/.dsh/skill-trash/`, never hard-deleted; built-in skills are read-only
 - **Multi-select**: a 多选 toggle turns every row into a checkbox-free picker; copy several at once as `/a /b /c`
 - **Mirrors** the page into every registered workspace and keeps one global copy at `~/.dsh/skill-library/技能库.html`
 - **Regenerates** the page on startup, and 700 ms after any skill directory changes
@@ -34,6 +35,7 @@ Restart the app once: both halves are loaded at boot.
 | `workspace` | `~` | Workspace root; used for the default output directory and for watching `<workspace>/.dsh/skills` |
 | `dataDir` | `<workspace>/skill-library` | Where the page, the Chinese catalogue and `skills.json` are written |
 | `relativePath` | `skill-library/技能库.html` | Path the pill opens, relative to the session workspace |
+| `trashDir` | `~/.dsh/skill-trash` | Where a deleted skill directory is moved; restore by moving it back under `~/.dsh/skills` |
 | `absolutePath` | unset | Absolute page path; when set the pill opens this instead of `relativePath` (one file shared by every workspace) |
 | `provider` / `model` | `deepseek-official` / `deepseek-flash` | Route used for translation |
 | `extraWorkspaces` | `[]` | Additional workspaces whose `.dsh/skills` should be watched |
