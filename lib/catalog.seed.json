@@ -74,6 +74,11 @@
     "desc": "读、拆、合、转、填表、加水印、OCR，一套全包。",
     "cat": "office"
   },
+  "ppt-course-notes": {
+    "name": "课件复习资料",
+    "desc": "把 pptx/pdf 课件整理成单页 HTML 复习资料：考点提炼、1–5 星、每点两道练习、思维导图，离线可开。",
+    "cat": "learn"
+  },
   "humanizer": {
     "name": "去 AI 味",
     "desc": "剥掉机器腔，让文字有自己的声音。",
