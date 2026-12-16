@@ -118,5 +118,20 @@
     "name": "最省实现",
     "desc": "先问该不该写，再按「复用现有→标准库→原生特性→已装依赖→一行」压到最小；分 lite / full / ultra 三档，但不省掉校验与安全。",
     "cat": "think"
+  },
+  "dsh-doc": {
+    "name": "DSH 文档",
+    "desc": "查 DSH 自己的功能、设置、插件与 Cordis API；装改调插件也靠它。",
+    "cat": "env"
+  },
+  "dsh-upgrade-plugin": {
+    "name": "插件升级修复",
+    "desc": "DSH 升级后插件起不来时，定位、修好、重新启用。",
+    "cat": "env"
+  },
+  "inspector-trace": {
+    "name": "性能抓取分析",
+    "desc": "分析本机 DSH Inspector 的 CPU 抓取，排查 Host 卡顿。",
+    "cat": "env"
   }
 }
