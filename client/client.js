@@ -107,6 +107,7 @@ window.__ModuleLoader__.load({
 				replyToFrame(event.source, requestId, { ok: false, error: "bridge-unsupported-origin" });
 				return;
 			}
+			target.searchParams.set("id", id);
 			const local = origin + target.pathname + target.search;
 			fetch(local, { credentials: "same-origin" })
 				.then((response) => response.json())

@@ -133,5 +133,30 @@
     "name": "性能抓取分析",
     "desc": "分析本机 DSH Inspector 的 CPU 抓取，排查 Host 卡顿。",
     "cat": "env"
+  },
+  "personalized-pages": {
+    "name": "个性化页面",
+    "desc": "按个人资料生成定制页面，内容与版式一起配好。",
+    "cat": "design"
+  },
+  "computer-use": {
+    "name": "电脑操控",
+    "desc": "用截图、点击和键盘输入直接操作电脑界面，替你完成桌面任务。",
+    "cat": "other"
+  },
+  "official-plugins": {
+    "name": "官方插件",
+    "desc": "列出官方插件清单，按需挑一个装上。",
+    "cat": "find"
+  },
+  "dsh-badge": {
+    "name": "生成徽章",
+    "desc": "生成项目或仓库的状态徽章图像，用于展示指标。",
+    "cat": "design"
+  },
+  "zz-delete-test": {
+    "name": "删除测试",
+    "desc": "验证删除功能用的测试技能，删掉即可。",
+    "cat": "other"
   }
 }
