@@ -69,6 +69,55 @@ window.__ModuleLoader__.load({
 
 		const inject = ["slots", "sidebarRight"];
 
+		function isOwnFrame(source) {
+			if (!source || typeof document === "undefined" || typeof document.querySelectorAll !== "function") return false;
+			const frames = document.querySelectorAll("iframe");
+			for (let i = 0; i < frames.length; i += 1) {
+				if (frames[i] && frames[i].contentWindow === source) return true;
+			}
+			return false;
+		}
+
+		function replyToFrame(source, requestId, result) {
+			try {
+				source.postMessage({ type: "dsh-skill-library:delete-result", requestId, result }, "*");
+			} catch (error) {
+				console.error("[skill-library] 删除回执发送失败:", error);
+			}
+		}
+
+		/** 技能库页面在 sandbox iframe 里是 opaque origin，删除请求由主页面同源代发。 */
+		function onDeleteMessage(event) {
+			const data = event && event.data;
+			if (!data || typeof data !== "object" || data.type !== "dsh-skill-library:delete") return;
+			if (!isOwnFrame(event.source)) return;
+			const requestId = typeof data.requestId === "string" ? data.requestId : "";
+			const id = typeof data.id === "string" ? data.id : "";
+			const api = typeof data.api === "string" ? data.api : "";
+			if (requestId === "" || id === "" || api === "") return;
+			let target;
+			try {
+				target = new URL(api, window.location.href);
+			} catch (error) {
+				return;
+			}
+			if (target.pathname !== "/skill-library/api/delete") return;
+			const origin = window.location.origin;
+			if (typeof origin !== "string" || origin === "" || origin === "null") {
+				replyToFrame(event.source, requestId, { ok: false, error: "bridge-unsupported-origin" });
+				return;
+			}
+			const local = origin + target.pathname + target.search;
+			fetch(local, { credentials: "same-origin" })
+				.then((response) => response.json())
+				.then((result) => {
+					replyToFrame(event.source, requestId, result && typeof result === "object" ? result : { ok: false, error: "bad-response" });
+				})
+				.catch(() => {
+					replyToFrame(event.source, requestId, { ok: false, error: "unreachable" });
+				});
+		}
+
 		function apply(ctx, config) {
 			const cfg = config || {};
 			const libraryPath =
@@ -90,6 +139,15 @@ window.__ModuleLoader__.load({
 			ctx.effect(() => {
 				ensureStyles();
 			}, "skill-library: styles");
+
+			if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+				ctx.effect(() => {
+					window.addEventListener("message", onDeleteMessage);
+					return () => {
+						window.removeEventListener("message", onDeleteMessage);
+					};
+				}, "skill-library: delete bridge");
+			}
 
 			const Pill = makePill(open);
 
